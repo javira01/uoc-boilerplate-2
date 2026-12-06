@@ -1,0 +1,36 @@
+/**
+ * Import any npm dependencies in this file
+ * see commented examples below
+ */
+
+// @import "some-node-module";
+// @import "@some-company/some-node-module";
+
+//Font Awesome
+@import "npm:@fortawesome/fontawesome-free/css/all.css";
+
+//AOS
+// @import "npm:aos/dist/aos.css";
+
+//Glightbox
+// @import "npm:glightbox/dist/css/glightbox.min.css";
+
+// BOOTSTRAP
+@import "bootstrap/scss/functions";
+@import "variables";
+
+// Personalización de Bootstrap
+$primary: $color-primary;
+$secondary: $color-secondary;
+$border-radius: 12px;
+
+// Acordeón
+$accordion-button-bg: $color-background;
+$accordion-button-active-bg: $color-background;
+$accordion-button-active-color: $color-secondary;
+$accordion-border-color: $color-border;
+$accordion-icon-color: $color-primary;
+$accordion-icon-active-color: $color-primary;
+
+// Resto de estilos
+@import "bootstrap/scss/bootstrap";

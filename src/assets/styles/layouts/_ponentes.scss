@@ -1,0 +1,120 @@
+@use "../variables";
+
+/* =========================================
+   CASCADE LAYERS
+========================================= */
+
+@layer ponentes {
+  .speakers-section {
+    padding: 3rem 5%;
+  }
+
+  .speakers-eyebrow {
+    color: variables.$color-primary;
+  }
+}
+
+/* =========================================
+   RESTO DE ESTILOS
+========================================= */
+
+.speakers-section {
+  padding: 3rem 5%;
+  color: variables.$color-secondary;
+}
+
+.speakers-intro {
+  max-width: 750px;
+  margin: 0 auto 3rem;
+  text-align: center;
+
+  h1 {
+    margin: 0 0 1rem;
+    font-family: Georgia, serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 1.05;
+  }
+
+  > p:last-child {
+    max-width: 600px;
+    margin: 0 auto;
+    color: #65636a;
+    font-size: 1.05rem;
+  }
+}
+
+.speakers-eyebrow {
+  margin-bottom: 1rem;
+  color: variables.$color-primary;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+/* CONTENEDOR PARA LAS CONTAINER QUERIES */
+.speakers-container {
+  container-type: inline-size;
+  container-name: speakers;
+}
+
+/* RETÍCULA FLEXBOX */
+.speakers-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+}
+
+/* TARJETAS */
+.speaker-card {
+  flex: 1 1 280px;
+  max-width: 420px;
+  overflow: hidden;
+  background-color: variables.$color-background;
+  border: none;
+
+  .card-img-top {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+}
+
+.speaker-card .card-body {
+  padding: 1.5rem;
+}
+
+.speaker-card .card-title {
+  margin: 0 0 0.8rem;
+  font-family: Georgia, serif;
+  font-size: 1.5rem;
+}
+
+.speaker-card .card-text {
+  margin: 0;
+  color: #56545a;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.speaker-card__role {
+  margin: 0 0 0.6rem;
+  color: variables.$color-primary;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+/* CONTAINER QUERIES */
+@container speakers (max-width: 650px) {
+  .speaker-card {
+    flex-basis: 100%;
+  }
+}
+
+@container speakers (min-width: 900px) {
+  .speaker-card {
+    flex-basis: calc(33.333% - 1.4rem);
+  }
+}

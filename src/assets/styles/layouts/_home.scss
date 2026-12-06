@@ -1,0 +1,297 @@
+
+@use "../variables";
+
+/* =========================================
+   ESTILOS GENERALES
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: variables.$font-family-sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  background-color: #f3eee6;
+  color: variables.$color-secondary;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* =========================================
+   CASCADE LAYERS
+========================================= */
+
+@layer home {
+  .poster {
+    background-color: variables.$color-background;
+  }
+
+  .poster__content h1 .poster__highlight {
+    color: variables.$color-primary;
+  }
+}
+
+
+/* =========================================
+   CARTEL PRINCIPAL
+========================================= */
+
+.poster {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "eyebrow eyebrow"
+    "content visual"
+    "details details";
+
+  gap: 2rem;
+  position: relative;
+  min-height: 650px;
+  margin: 2rem 5%;
+  padding: 3rem;
+  background-color: variables.$color-background;
+  overflow: hidden;
+
+  container-type: inline-size;
+  container-name: poster;
+}
+
+/* =========================================
+   INFORMACIÓN SUPERIOR
+========================================= */
+
+.poster__eyebrow {
+  grid-area: eyebrow;
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #b9afa1;
+
+  span {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+}
+
+/* =========================================
+   CONTENIDO PRINCIPAL
+========================================= */
+
+.poster__content {
+  grid-area: content;
+  position: relative;
+  z-index: 2;
+  align-self: center;
+  max-width: 550px;
+}
+
+.poster__intro {
+  margin-bottom: 1.5rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.poster__content h1 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  line-height: 0.95;
+  font-weight: 900;
+  letter-spacing: -0.06em;
+  text-transform: uppercase;
+
+  span {
+    display: block;
+  }
+
+  .poster__highlight {
+    color: variables.$color-primary; 
+  }
+}
+
+.poster__description {
+  max-width: 420px;
+  margin: 2rem 0;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #55545a;
+}
+
+.poster__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1rem 1.5rem;
+  background-color: variables.$color-secondary;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: variables.$color-primary;
+  }
+
+  span {
+    font-size: 1.2rem;
+  }
+}
+
+/* =========================================
+   ELEMENTOS DECORATIVOS
+========================================= */
+
+.poster__visual {
+  grid-area: visual;
+  position: relative;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.poster__circle {
+  position: absolute;
+  width: min(80%, 340px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: variables.$color-primary;
+}
+
+.poster__book {
+  position: absolute;
+  z-index: 1;
+  width: 100px;
+  height: 180px;
+  border: 3px solid variables.$color-secondary;
+  border-radius: 3px 8px 8px 3px;
+  box-shadow: 7px 7px 0 rgb(25 28 36 / 15%);
+}
+
+.poster__book--one {
+  background-color: #f3eee6;
+  transform: translate(-65px, 5px) rotate(-15deg);
+}
+
+.poster__book--two {
+  background-color: variables.$color-secondary;
+  transform: translate(0, -15px) rotate(5deg);
+}
+
+.poster__book--three {
+  background-color: #d6b98c;
+  transform: translate(65px, 5px) rotate(18deg);
+}
+
+.poster__vertical-text {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  writing-mode: vertical-rl;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+/* =========================================
+   INFORMACIÓN INFERIOR
+========================================= */
+
+.poster__details {
+  grid-area: details;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #b9afa1;
+
+  p {
+    margin: 0.4rem 0 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+}
+
+.poster__label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #77716a;
+}
+
+/* =========================================
+   RESPONSIVE: TABLET Y MÓVIL
+========================================= */
+
+@media (max-width: 768px) {
+  .poster {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto auto;
+    grid-template-areas:
+      "eyebrow"
+      "content"
+      "visual"
+      "details";
+    padding: 2rem;
+    gap: 1.5rem;
+  }
+
+  .poster__visual {
+    min-height: 300px;
+  }
+
+  .poster__content h1 {
+    font-size: clamp(2.8rem, 10vw, 4.5rem);
+  }
+
+  .poster__details {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+/* =========================================
+   ALTERNATIVA SIN CSS GRID
+========================================= */
+
+@supports not (display: grid) {
+  .poster {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .poster__eyebrow,
+  .poster__details {
+    width: 100%;
+  }
+
+  .poster__content,
+  .poster__visual {
+    flex: 1 1 300px;
+  }
+}
+
+// CONTAINER QUERY
+
+@container poster (max-width: 650px) {
+  .poster__visual {
+    min-height: 280px;
+  }
+
+  .poster__details {
+    gap: 1rem;
+  }
+}

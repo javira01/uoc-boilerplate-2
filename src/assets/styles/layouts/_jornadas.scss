@@ -1,0 +1,296 @@
+
+@use "../variables";
+
+/* CONTENEDOR DEL ARTÍCULO */
+.article {
+  width: min(100% - 10%, 1200px);
+  margin: 0 auto;
+  padding: 4rem 0 6rem;
+  container-name: article;
+  container-type: inline-size;
+}
+
+/* CABECERA */
+.article__header {
+  max-width: 850px;
+  margin: 0 auto 3rem;
+  text-align: center;
+}
+
+.article__eyebrow {
+  margin-bottom: 1.5rem;
+  color: variables.$color-primary;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.article__title {
+  margin: 0 0 1.5rem;
+  font-family: Georgia, serif;
+  font-size: clamp(2.5rem, 5cqw, 4.5rem);
+  line-height: 1.08;
+}
+
+.article__subtitle {
+  max-width: 700px;
+  margin: 0 auto 2rem;
+  color: #65636a;
+  font-size: 1.15rem;
+  line-height: 1.7;
+}
+
+.article__meta {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #d8d0c5;
+  color: #77736e;
+  font-size: 0.8rem;
+}
+
+/* FOTOGRAFÍA PRINCIPAL */
+.article__hero {
+  margin: 0 0 4rem;
+
+  img {
+    display: block;
+    width: 100%;
+    max-height: 550px;
+    aspect-ratio: 16 / 7;
+    object-fit: cover;
+  }
+
+  figcaption {
+    margin-top: 0.8rem;
+    color: #77736e;
+    font-size: 0.8rem;
+    text-align: right;
+  }
+}
+
+/* DISTRIBUCIÓN DEL ARTÍCULO */
+.article__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 4rem;
+  align-items: start;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.article__body {
+  min-width: 0;
+  color: #34333a;
+  font-size: 1.05rem;
+  line-height: 1.85;
+
+  p {
+    margin: 0 0 1.5rem;
+  }
+
+  h2 {
+    margin: 3rem 0 1.2rem;
+    font-family: Georgia, serif;
+    font-size: 2rem;
+    line-height: 1.2;
+  }
+}
+
+.article__body .accordion-header {
+  margin: 0;
+  padding: 0;
+}
+
+.article__body .accordion-button {
+  margin: 0;
+}
+
+.article__body .accordion {
+  margin-bottom: 2rem;
+}
+
+.article__lead {
+  font-size: 1.2rem;
+  line-height: 1.8;
+  color: variables.$color-secondary;
+}
+
+/* CITA */
+.article__quote {
+  margin: 3rem 0;
+  padding: 1.5rem 2rem;
+  border-left: 4px solid variables.$color-primary;
+  background-color: #f3eee6;
+
+  p {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 1.5rem;
+    font-style: italic;
+    line-height: 1.5;
+  }
+}
+
+/* SEGUNDA FOTOGRAFÍA */
+.article__image {
+  margin: 3rem 0;
+
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  figcaption {
+    margin-top: 0.8rem;
+    color: #77736e;
+    font-size: 0.8rem;
+  }
+}
+
+/* LISTA */
+.article__list {
+  margin: 1.5rem 0 2rem;
+  padding-left: 1.5rem;
+
+  li {
+    margin-bottom: 0.8rem;
+    padding-left: 0.4rem;
+  }
+
+  li::marker {
+    color: variables.$color-primary;
+  }
+}
+
+/* ENLACE FINAL */
+.article__link {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid variables.$color-primary;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+/* COLUMNA LATERAL */
+.article__sidebar {
+  position: sticky;
+  top: 2rem;
+}
+
+.article__sidebar-card {
+  padding: 2rem;
+  background-color: variables.$color-background;
+
+  p {
+    margin: 0 0 1rem;
+  }
+
+  a {
+    display: inline-block;
+    margin-top: 1rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+}
+
+.article__sidebar-label {
+  color: variables.$color-primary;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.article__sidebar-date {
+  font-family: Georgia, serif;
+  font-size: 3.5rem;
+  line-height: 1;
+}
+
+.article__sidebar-month {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+/* :has()
+   Si el artículo contiene una cita, se destaca el párrafo introductorio. */
+.article__body:has(.article__quote) .article__lead {
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #d8d0c5;
+}
+
+/* :is()
+   Se aplica el mismo estilo a los diferentes encabezados del artículo. */
+.article__body :is(h2, h3) {
+  color: variables.$color-secondary;
+}
+
+/* :where()
+   Estilo común para listas, sin aumentar la especificidad del selector. */
+.article__body :where(ul, ol) {
+  line-height: 1.8;
+}
+
+/* CONTAINER QUERIES */
+@container article (max-width: 850px) {
+  .article__layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .article__sidebar {
+    position: static;
+  }
+
+  .article__sidebar-card {
+    max-width: none;
+  }
+}
+
+@container article (max-width: 550px) {
+  .article__header {
+    text-align: left;
+  }
+
+  .article__meta {
+    justify-content: flex-start;
+  }
+
+  .article__hero {
+    margin-bottom: 2.5rem;
+
+    img {
+      aspect-ratio: 4 / 3;
+    }
+
+    figcaption {
+      text-align: left;
+    }
+  }
+
+  .article__quote {
+    padding: 1.2rem;
+
+    p {
+      font-size: 1.25rem;
+    }
+  }
+
+  .article__body h2 {
+    font-size: 1.7rem;
+  }
+}
+
+/* RESPONSIVE: compatibilidad mediante media queries */
+@media (max-width: 600px) {
+  .article {
+    width: 90%;
+    padding-top: 2.5rem;
+  }
+}

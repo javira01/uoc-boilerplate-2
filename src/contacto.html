@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Contacta con la organización de las jornadas literarias Entre Líneas."
+    />
+    <link rel="icon" type="image/png" href="./assets/images/favicon.png" />
+    <link rel="stylesheet" type="text/css" href="./assets/styles/main.scss" />
+    <!-- do not remove this line! -->
+    <title>Contacto | Entre Líneas</title>
+  </head>
+
+  <body class="contact">
+    <!-- Cabecera -->
+    <include src="./views/header.html"></include>
+
+    <main>
+      <section class="contact-wrapper">
+        <div class="contact-section">
+
+          <!-- INTRODUCCIÓN -->
+          <div class="contact-intro">
+            <p class="contact-eyebrow">ENTRE LÍNEAS · EDICIÓN 2027</p>
+
+            <h1>Hablemos de literatura.</h1>
+
+            <p class="contact-description">
+              ¿Tienes alguna pregunta sobre las jornadas, quieres participar
+              en el concurso o te gustaría colaborar con nosotros?
+              Estaremos encantados de escucharte.
+            </p>
+
+            <div class="contact-details">
+              <h2>También puedes encontrarnos aquí:</h2>
+              <p>
+                <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                <a href="mailto:info@entrelineas.es">info@entrelineas.es</a>
+              </p>
+              <p>
+                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                Centro Cultural Municipal
+              </p>
+            </div>
+
+            <!-- Modal de Bootstrap -->
+            <button
+              type="button"
+              class="btn btn-primary contact-modal-button"
+              data-bs-toggle="modal"
+              data-bs-target="#infoJornadas"
+            >
+              MÁS INFORMACIÓN
+            </button>
+
+            <div
+              class="modal fade"
+              id="infoJornadas"
+              tabindex="-1"
+              aria-labelledby="infoJornadasLabel"
+              aria-hidden="true"
+            >
+              <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+
+                  <div class="modal-header">
+                    <h2 class="modal-title fs-5" id="infoJornadasLabel">
+                      Entre Líneas · Edición 2027
+                    </h2>
+
+                    <button
+                      type="button"
+                      class="btn-close"
+                      data-bs-dismiss="modal"
+                      aria-label="Cerrar"
+                    ></button>
+                  </div>
+
+                  <div class="modal-body">
+                    <p>
+                      Las jornadas Entre Líneas se celebrarán del 15 al 17 de mayo
+                      de 2027 en el Centro Cultural Municipal.
+                    </p>
+
+                    <p>
+                      Durante tres días disfrutaremos de encuentros con escritores,
+                      talleres de escritura, recitales poéticos y un concurso literario.
+                    </p>
+
+                    <p>
+                      ¡Te esperamos para compartir nuestra pasión por la literatura!
+                    </p>
+                  </div>
+
+                  <div class="modal-footer">
+                    <button
+                      type="button"
+                      class="btn btn-secondary"
+                      data-bs-dismiss="modal"
+                    >
+                      Cerrar
+                    </button>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+            <!-- Fin - Modal de Bootstrap -->
+
+          </div>
+
+          <!-- FORMULARIO -->
+          <div class="contact-form-container">
+            <form
+              name="contacto"
+              method="POST"
+              data-netlify="true"
+              netlify-honeypot="bot-field"
+            >
+              <input type="hidden" name="form-name" value="contacto" />
+
+              <p class="hidden-field">
+                <label>
+                  No rellenes este campo:
+                  <input name="bot-field" />
+                </label>
+              </p>
+
+              <div class="form-group">
+                <label for="name">Nombre y apellidos</label>
+                <input
+                  type="text"
+                  id="name"
+                  name="nombre"
+                  placeholder="Tu nombre"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="email">Correo electrónico</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="nombre@ejemplo.com"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="reason">Motivo del contacto</label>
+                <select id="reason" name="motivo" required>
+                  <option value="">Selecciona una opción</option>
+                  <option value="informacion">Información general</option>
+                  <option value="concurso">Concurso literario</option>
+                  <option value="jornadas">Participación en las jornadas</option>
+                  <option value="colaboracion">Colaboraciones</option>
+                  <option value="otro">Otro motivo</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="message">Tu mensaje</label>
+                <textarea
+                  id="message"
+                  name="mensaje"
+                  rows="5"
+                  placeholder="Escribe aquí tu mensaje..."
+                  required
+                ></textarea>
+              </div>
+
+              <div class="form-privacy">
+                <input
+                  type="checkbox"
+                  id="privacy"
+                  name="privacidad"
+                  value="aceptada"
+                  required
+                />
+                <label for="privacy">
+                  He leído y acepto la política de privacidad.
+                </label>
+              </div>
+
+              <button type="submit">ENVIAR MENSAJE 
+                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- Pie de página -->
+    <include src="./views/footer.html"></include>
+
+    <script type="module" src="./assets/scripts/main.js"></script>
+    <!-- do not remove this line! -->
+  </body>
+</html>

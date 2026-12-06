@@ -1,0 +1,119 @@
+@use "../variables";
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.site-footer {
+  margin-top: 3rem;
+  padding: 3rem 5% 1.5rem;
+  background-color: variables.$color-secondary;
+  color: #f3eee6;
+}
+
+/* ZONA PRINCIPAL */
+
+.footer__main {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 2rem;
+  padding-bottom: 3rem;
+}
+
+/* TÍTULOS DE SECCIÓN */
+
+.footer__main h2 {
+  margin: 0 0 1.2rem;
+  color: variables.$color-primary;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+}
+
+/* CONTACTO */
+
+.footer__contact p {
+  margin: 0.5rem 0;
+  font-size: 0.9rem;
+  color: #c9c5bf;
+}
+
+.footer__contact a:hover {
+  color: variables.$color-primary;
+}
+
+/* LOGOTIPO */
+
+.footer__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  align-self: start;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+
+  .brand__symbol {
+    border-color: #f3eee6;
+  }
+}
+
+/* NAVEGACIÓN Y REDES SOCIALES */
+
+.footer__navigation,
+.footer__social {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.7rem;
+
+  a {
+    font-size: 0.9rem;
+    color: #c9c5bf;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: variables.$color-primary;
+    }
+  }
+}
+
+/* FRANJA INFERIOR */
+
+.footer__bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #494950;
+
+  p,
+  a {
+    margin: 0;
+    font-size: 0.75rem;
+    color: #aaa6a0;
+  }
+
+  a:hover {
+    color: variables.$color-primary;
+  }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .footer__main {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .footer__main {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .footer__bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
